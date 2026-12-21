@@ -36,6 +36,17 @@
     else if(k==='Home')go(0);else if(k==='End')go(slides.length-1);
     else if((k===' '||k==='Enter')&&e.target===document.body){e.preventDefault();go(cur+1);}
   });
+  /* click anywhere: left 30% = back, elsewhere = next; right-click = back */
+  function isCtl(t){return t.closest&&t.closest('button,a,input,select,textarea,label,#dots,#prev,#next');}
+  document.addEventListener('click',function(e){
+    if(e.button!==0||isCtl(e.target))return;
+    var sel=window.getSelection&&window.getSelection();if(sel&&String(sel).length)return;
+    go(cur+(e.clientX<window.innerWidth*0.3?-1:1));
+  });
+  document.addEventListener('contextmenu',function(e){
+    if(isCtl(e.target))return;
+    e.preventDefault();go(cur-1);
+  });
   var tx=null;
   document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
   document.addEventListener('touchend',function(e){if(tx===null)return;var d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)go(cur+(d<0?1:-1));},{passive:true});
