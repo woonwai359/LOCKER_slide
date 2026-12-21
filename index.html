@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Locker · ตู้ฝากของสำคัญอัจฉริยะ</title>
+<meta name="claude:search" content="Short 8-slide web presentation about a smart locker project using a PIN plus face scan and an ESP32. Move through slides with arrow keys, dots or buttons, and play with an interactive mock locker. Bright candy-pastel style with a cute locker mascot and bouncy animation. Also known as a kawaii project pitch deck.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Niramit:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="locky" viewBox="0 0 200 240">
+ <ellipse cx="100" cy="232" rx="66" ry="8" fill="#2b2a4c" opacity=".13"/>
+ <g stroke="#2b2a4c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="46" y="206" width="34" height="18" rx="9" fill="#ffb996"/><rect x="120" y="206" width="34" height="18" rx="9" fill="#ffb996"/>
+  <rect x="24" y="14" width="152" height="198" rx="56" fill="#8fd3ff"/>
+  <path d="M34 120Q10 124 12 150" fill="none"/><circle cx="12" cy="152" r="10" fill="#fff"/>
+  <g class="wave"><path d="M166 118Q192 110 190 84" fill="none"/><circle cx="190" cy="80" r="10" fill="#fff"/></g>
+  <rect x="42" y="144" width="52" height="56" rx="20" fill="#ffe66d"/><rect x="106" y="144" width="52" height="56" rx="20" fill="#ffb996"/>
+ </g>
+ <path d="M44 48Q44 30 62 28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+ <g class="eyes"><ellipse cx="74" cy="82" rx="13" ry="17" fill="#2b2a4c"/><ellipse cx="126" cy="82" rx="13" ry="17" fill="#2b2a4c"/><circle cx="79" cy="75" r="5" fill="#fff"/><circle cx="131" cy="75" r="5" fill="#fff"/><circle cx="70" cy="89" r="2.5" fill="#fff"/><circle cx="122" cy="89" r="2.5" fill="#fff"/></g>
+ <ellipse cx="52" cy="112" rx="12" ry="7" fill="#ff9ecb"/><ellipse cx="148" cy="112" rx="12" ry="7" fill="#ff9ecb"/>
+ <path d="M89 108Q100 122 111 108" fill="none" stroke="#2b2a4c" stroke-width="5.5" stroke-linecap="round"/>
+ <g stroke="#2b2a4c" stroke-width="3"><circle cx="84" cy="48" r="5.5" fill="#22c55e"/><circle cx="100" cy="48" r="5.5" fill="#facc15"/><circle cx="116" cy="48" r="5.5" fill="#ff9ecb"/></g>
+ <g fill="#2b2a4c"><circle cx="84" cy="172" r="5"/><circle cx="116" cy="172" r="5"/></g>
+</symbol>
+<symbol id="face" viewBox="0 0 60 36"><circle cx="17" cy="12" r="4.6" fill="#2b2a4c"/><circle cx="43" cy="12" r="4.6" fill="#2b2a4c"/><circle cx="18.7" cy="10.3" r="1.7" fill="#fff"/><circle cx="44.7" cy="10.3" r="1.7" fill="#fff"/><ellipse cx="8" cy="24" rx="6" ry="4" fill="#ff9ecb"/><ellipse cx="52" cy="24" rx="6" ry="4" fill="#ff9ecb"/><path d="M24 23Q30 31 36 23" fill="none" stroke="#2b2a4c" stroke-width="3.6" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 COVER -->
+<section class="slide bg1 on" id="s1">
+ <div class="cov">
+  <span class="ch b" style="--i:0">👑 🔐 โปรเจค IoT · Web App · Face Recognition</span>
+  <h1 class="ttl b" style="--i:1">Smart<br>Locker<span class="hl">!</span></h1>
+  <p class="b" style="--i:2;font-family:var(--head);font-size:44px;line-height:1.2">ระบบตู้ฝากของสำคัญอัจฉริยะ</p>
+  <p class="b sub" style="--i:3;margin-top:10px;font-size:26px">ยืนยันตัวตนด้วยรหัสผ่านและการจดจำใบหน้า ผ่านเว็บแอปพลิเคชันและ IoT</p>
+  <p class="b" style="--i:4;margin-top:30px;display:inline-block;background:#fff;border-radius:26px;padding:14px 28px;font-family:var(--head);font-size:30px;box-shadow:0 7px 0 rgba(43,42,76,.15)">“ฝากของสำคัญอย่างมั่นใจ เปิดได้เฉพาะคุณ”</p>
+ </div>
+ <svg class="cov-m p fl" style="--i:2" viewBox="0 0 520 600" aria-label="เจ้าหญิงน้อยยืนถือตู้ล็อกเกอร์ใบใหญ่">
+  <ellipse cx="260" cy="592" rx="200" ry="12" fill="#2b2a4c" opacity=".12"/>
+  <g stroke="#2b2a4c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+   <!-- hair back (simple bob) -->
+   <path d="M168 160Q168 66 260 66Q352 66 352 160L358 262Q330 276 300 262L220 262Q190 276 162 262Z" fill="#c3a6ff"/>
+   <!-- dress flare -->
+   <path d="M222 252H298L430 590H90Z" fill="#ffb3d9"/>
+   <path d="M222 252H298L306 292H214Z" fill="#fff"/>
+   <!-- head -->
+   <circle cx="260" cy="168" r="80" fill="#ffe3d0"/>
+   <path d="M180 156Q190 92 260 94Q330 92 340 156Q300 122 260 130Q220 122 180 156Z" fill="#c3a6ff"/>
+   <!-- crown -->
+   <path d="M210 92L220 40L241 70L260 30L279 70L300 40L310 92Z" fill="#ffd84d"/>
+   <circle cx="260" cy="56" r="7" fill="#ff7bb5"/><circle cx="224" cy="72" r="5" fill="#8fd3ff"/><circle cx="296" cy="72" r="5" fill="#8fd3ff"/>
+  </g>
+  <g class="eyes" style="transform-origin:260px 180px"><ellipse cx="228" cy="178" rx="12" ry="16" fill="#2b2a4c"/><ellipse cx="292" cy="178" rx="12" ry="16" fill="#2b2a4c"/><circle cx="233" cy="171" r="5" fill="#fff"/><circle cx="297" cy="171" r="5" fill="#fff"/></g>
+  <ellipse cx="202" cy="206" rx="14" ry="8" fill="#ff9ecb"/><ellipse cx="318" cy="206" rx="14" ry="8" fill="#ff9ecb"/>
+  <path d="M246 204Q260 220 274 204" fill="none" stroke="#2b2a4c" stroke-width="6" stroke-linecap="round"/>
+  <!-- arms -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M226 268Q150 280 148 350" stroke="#2b2a4c" stroke-width="30"/><path d="M226 268Q150 280 148 350" stroke="#ffe3d0" stroke-width="18"/>
+   <path d="M294 268Q370 280 372 350" stroke="#2b2a4c" stroke-width="30"/><path d="M294 268Q370 280 372 350" stroke="#ffe3d0" stroke-width="18"/>
+  </g>
+  <g stroke="#2b2a4c" stroke-width="5"><circle cx="224" cy="268" r="20" fill="#ff9ecb"/><circle cx="296" cy="268" r="20" fill="#ff9ecb"/></g>
+  <!-- BIG LOCKER -->
+  <g stroke="#2b2a4c" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+   <rect x="146" y="290" width="228" height="300" rx="22" fill="#6fb8f0"/>
+   <rect x="168" y="268" width="184" height="34" rx="12" fill="#2b2a4c"/>
+   <g stroke-width="5">
+    <rect x="162" y="316" width="196" height="82" rx="14" fill="#ffe66d"/>
+    <rect x="162" y="406" width="196" height="82" rx="14" fill="#ff9ecb"/>
+    <rect x="162" y="496" width="196" height="82" rx="14" fill="#7ee8c7"/>
+   </g>
+   <g fill="none" stroke-width="4"><path d="M186 334H236M186 346H236M186 358H236"/><path d="M186 424H236M186 436H236M186 448H236"/><path d="M186 514H236M186 526H236M186 538H236"/></g>
+   <g stroke-width="4" fill="#fff"><rect x="296" y="328" width="46" height="26" rx="8"/><rect x="296" y="418" width="46" height="26" rx="8"/><rect x="296" y="508" width="46" height="26" rx="8"/></g>
+   <g stroke-width="5" fill="#2b2a4c"><circle cx="318" cy="378" r="7"/><circle cx="318" cy="468" r="7"/><circle cx="318" cy="558" r="7"/></g>
+   <!-- padlock on middle door -->
+   <path d="M236 452V436Q236 418 252 418Q268 418 268 436V452" fill="none" stroke-width="7"/>
+   <rect x="224" y="450" width="56" height="42" rx="11" fill="#ffd84d"/><circle cx="252" cy="469" r="6" fill="#2b2a4c" stroke="none"/>
+  </g>
+  <text x="260" y="293" text-anchor="middle" font-family="Mitr" font-size="22" font-weight="500" fill="#fff" letter-spacing="3">LOCKER</text>
+  <g font-family="Mitr" font-size="17" fill="#2b2a4c" text-anchor="middle"><text x="319" y="347">01</text><text x="319" y="437">02</text><text x="319" y="527">03</text></g>
+  <!-- hands gripping -->
+  <g stroke="#2b2a4c" stroke-width="5"><circle cx="150" cy="352" r="18" fill="#ffe3d0"/><circle cx="370" cy="352" r="18" fill="#ffe3d0"/></g>
+  <g fill="#ff7bb5" stroke="#2b2a4c" stroke-width="3"><path class="tw" d="M56 120c-18-22-46 6-26 26l26 22 26-22c20-20-8-48-26-26z"/><path class="tw" style="animation-delay:-.8s" d="M452 300c-14-17-36 5-20 20l20 17 20-17c16-15-6-37-20-20z"/></g>
+  <g fill="#fff8a8" stroke="#2b2a4c" stroke-width="2"><path class="tw" style="animation-delay:-.4s" d="M456 80l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path class="tw" style="animation-delay:-1.2s" d="M40 330l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/></g>
+ </svg>
+</section>
+
+<!-- 2 CONCEPT + SYSTEM -->
+<section class="slide bg2" id="s2">
+ <span class="ch b">บท 1 · ภาพรวม</span>
+ <h2 class="ttl b" style="--i:1">ตู้ฝากของ <span class="hl">ผ่านเว็บ</span> ไม่ต้องลงแอป</h2>
+ <p class="sub b" style="--i:2">สแกน QR หรือเข้าเว็บบนมือถือ แล้วใช้งานได้ทันที</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:26px">
+  <div class="card b big" style="--i:3"><span class="ic xl t-sky">📡</span><h3>เรียลไทม์</h3><p>ดูได้ทันทีว่าตู้ไหนว่าง และมีตู้อยู่ที่ไหน</p></div>
+  <div class="card b big" style="--i:4"><span class="ic xl t-lemon">🔑</span><h3>ยืนยัน 2 ชั้น</h3><p>PIN + ใบหน้า คนอื่นรู้ PIN ก็เปิดไม่ได้</p></div>
+  <div class="card b big" style="--i:5"><span class="ic xl t-peach">⚖️</span><h3>รู้ว่ามีของจริง</h3><p>เตือนเมื่อลืมของ หรือของหาย</p></div>
+  <div class="card b big" style="--i:6"><span class="ic xl t-pink">🚀</span><h3>ต่อยอดได้</h3><p>เดโมก่อน แต่ออกแบบให้ใช้งานจริงได้</p></div>
+ </div>
+ <div class="card b" style="--i:7;margin-top:28px;padding:22px 34px">
+  <div class="row" style="justify-content:space-between">
+   <div class="node"><span class="ic xl t-sky">📱</span><div><h4>ผู้ใช้ (มือถือ/คอม)</h4><p>จองช่อง ตั้ง PIN ดูสถานะ</p></div></div>
+   <svg width="130" height="60" viewBox="0 0 130 60" aria-hidden="true"><path class="flow" d="M6 30H112" stroke="#1479c4" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M98 14L116 30L98 46" stroke="#1479c4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="34" y="18" font-family="Mitr" font-size="18" fill="#1479c4">HTTPS</text></svg>
+   <div class="node"><span class="ic xl t-mint">🌐</span><div><h4>เว็บไซต์ + ฐานข้อมูล</h4><p>Next.js · Supabase · Vercel</p></div></div>
+   <svg width="130" height="60" viewBox="0 0 130 60" aria-hidden="true"><path class="flow" d="M6 30H112" stroke="#d9560b" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M98 14L116 30L98 46" stroke="#d9560b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="42" y="18" font-family="Mitr" font-size="18" fill="#d9560b">Wi-Fi</text></svg>
+   <div class="node"><span class="ic xl t-peach">🔌</span><div><h4>ESP32 ในตู้</h4><p>Arduino IDE · คุมกลอน เซนเซอร์ ไฟ</p></div></div>
+  </div>
+  <p style="margin-top:14px;text-align:center;font-size:20px;font-weight:700;color:var(--ink2)">ใบหน้า: face-api.js / MediaPipe · แผนที่: Leaflet + OpenStreetMap · ในเดโมใช้โน้ตบุ๊กเป็นกล้องและจอหน้าตู้</p>
+ </div>
+</section>
+
+<!-- 3 HOW TO USE -->
+<section class="slide bg3" id="s3">
+ <span class="ch b">บท 2 · วิธีใช้งาน</span>
+ <h2 class="ttl b" style="--i:1">ลงทะเบียน → <span class="hl">ฝาก</span> → <span class="hl">รับ</span></h2>
+ <p class="sub b" style="--i:2">ลงทะเบียนใบหน้าครั้งเดียว ใช้ได้ทุกตู้</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:26px">
+  <div class="card b lane" style="--i:3"><span class="ic xl t-pink">🙂</span><h3>ลงทะเบียนใบหน้า</h3>
+   <div class="stp"><span class="num">1</span>สมัครอีเมล + ยืนยัน</div>
+   <div class="stp"><span class="num">2</span>กดยินยอม (PDPA)</div>
+   <div class="stp"><span class="num">3</span>สแกนหน้า หลายมุม + กะพริบตา</div>
+   <div class="stp"><span class="num">4</span>เก็บเป็นตัวเลข ไม่เก็บรูป</div></div>
+  <div class="card b lane" style="--i:4"><span class="ic xl t-mint">📦</span><h3>ฝากของ</h3>
+   <div class="stp"><span class="num">1</span>เข้าเว็บ / สแกน QR แล้วล็อกอิน</div>
+   <div class="stp"><span class="num">2</span>เลือกช่อง <b class="tg">สีเขียว</b> (0 บาท)</div>
+   <div class="stp"><span class="num">3</span>ตั้ง PIN 4–6 หลัก</div>
+   <div class="stp"><span class="num">4</span>ใส่ของ ปิดประตู ไฟเป็น <b class="tp">สีแดง</b></div></div>
+  <div class="card b lane" style="--i:5"><span class="ic xl t-sky">🙋</span><h3>รับของ</h3>
+   <div class="stp"><span class="num">1</span>กด PIN ที่ตู้</div>
+   <div class="stp"><span class="num">2</span>สแกนหน้า ไฟเป็น <b class="tb">สีน้ำเงิน</b></div>
+   <div class="stp"><span class="num">3</span>ตู้เปิด หยิบของ ปิดประตู</div>
+   <div class="stp"><span class="num">4</span>ช่องกลับเป็น <b class="tg">สีเขียว</b></div></div>
+ </div>
+ <div class="row b" style="--i:7;gap:14px;margin-top:30px;justify-content:center;flex-wrap:wrap"><span class="chip big">📏 จองได้คนละ 1 ช่อง</span><span class="chip big">⏱️ ฝากได้สูงสุด 24 ชั่วโมง</span><span class="chip big">🤔 ลืม PIN → กู้ทางอีเมล หรือสแกนหน้าที่ตู้</span></div>
+</section>
+
+<!-- 4 DEMO (auto) -->
+<section class="slide bg4" id="s4">
+ <span class="ch b">บท 3 · ตู้จำลอง</span>
+ <h2 class="ttl b" style="--i:1">ดูตู้ <span class="hl">ทำงานให้ดู</span></h2>
+ <p class="sub b" style="--i:2">สาธิตอัตโนมัติ: ฝากของ → รับของ → ประตูปิดไม่สนิท</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div style="display:grid;grid-template-columns:800px 1fr;gap:30px;margin-top:22px">
+  <div class="card b" style="--i:3;padding:22px 26px">
+   <div class="row" style="justify-content:space-between;margin-bottom:14px"><h3>🗄️ ตู้ · อาคาร A ชั้น 1</h3><span class="chip t-mint" id="freeTag">ว่าง 4/6</span></div>
+   <div class="lk" id="doors"></div>
+   <div class="capbox"><p id="cap">เริ่มต้น</p></div>
+  </div>
+  <div style="display:grid;gap:20px;align-content:start">
+   <div class="card b" style="--i:4;padding:20px 26px"><h3 style="margin-bottom:10px">💡 ความหมายของสีไฟ</h3>
+    <div class="stp"><i class="bulb d-g gl"></i><b>เขียว</b> ว่าง พร้อมใช้</div>
+    <div class="stp"><i class="bulb d-r"></i><b>แดง</b> มีคนใช้อยู่</div>
+    <div class="stp"><i class="bulb d-b gl"></i><b>น้ำเงิน</b> กำลังยืนยันตัวตน</div>
+    <div class="stp"><i class="bulb d-y gl"></i><b>เหลือง</b> ประตูไม่สนิท / ลืมของ</div>
+    <div class="stp"><i class="bulb d-r bk"></i><b>แดงกะพริบ + เสียง</b> ถูกงัด</div></div>
+   <div class="card b" style="--i:5;padding:20px 26px"><h3 style="margin-bottom:10px">🌐 เว็บฝั่งผู้ใช้</h3>
+    <div class="stp"><span class="ic sm t-mint">📡</span>สีช่องเปลี่ยนเองทันที ไม่ต้องรีเฟรช</div>
+    <div class="stp"><span class="ic sm t-sky">🗺️</span>สถานที่ + แผนที่ ว่าง 3/6 ช่อง</div>
+    <div class="stp"><span class="ic sm t-lemon">💳</span>ชำระเงิน 0 บาท (พร้อมเก็บจริง)</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 HIGHLIGHTS -->
+<section class="slide bg5" id="s5">
+ <span class="ch b">บท 4 · จุดเด่น</span>
+ <h2 class="ttl b" style="--i:1">สองจุดขายที่ <span class="hl">ไม่เหมือนใคร</span></h2>
+ <p class="sub b" style="--i:2">รวม PIN + ใบหน้า ไว้ในระบบเดียว ใช้ผ่านเว็บโดยไม่ต้องลงแอป</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px">
+  <div class="card b" style="--i:3;height:350px"><span class="chip t-pink">⭐ Owner Approval</span>
+   <p style="margin:10px 0 12px;font-size:23px">กด PIN ถูกแต่หน้าไม่ตรง ระบบส่งรูปให้เจ้าของตัดสินใจ</p>
+   <div class="row" style="gap:20px;background:#fff0f6;border-radius:26px;padding:18px 22px"><svg width="104" height="104" viewBox="0 0 86 86" aria-label="รูปคนแปลกหน้า"><rect width="86" height="86" rx="22" fill="#dfe3ea"/><circle cx="43" cy="34" r="16" fill="#9aa5b5"/><path d="M12 86Q16 56 43 56Q70 56 74 86Z" fill="#9aa5b5"/></svg>
+    <div style="flex:1"><b style="font-size:24px;line-height:1.3;display:block;margin-bottom:10px">📸 มีคนพยายามเปิดช่อง 01 ของคุณ</b><div class="row" style="gap:10px"><span class="chip t-mint" style="flex:1;justify-content:center;font-size:22px">✅ อนุญาต</span><span class="chip t-pink" style="flex:1;justify-content:center;font-size:22px">⛔ ปฏิเสธ</span></div></div></div>
+   <p style="margin-top:12px;font-size:20px">อนุญาตได้ เช่น ให้เพื่อนรับแทน · ปฏิเสธ = ตู้ล็อกและส่งเสียงเตือน</p></div>
+  <div class="card b" style="--i:4;height:350px"><span class="chip t-mint">⭐ ใบเสร็จน้ำหนัก</span>
+   <p style="margin:10px 0 0;font-size:23px">แสดงน้ำหนักตอนฝากและตอนรับคืน พร้อมกราฟระหว่างฝาก</p>
+   <p style="margin:8px 0 0;font-family:var(--head);font-size:30px;color:var(--ink)">1.25 kg → 1.25 kg <span class="tg">✅ ครบ</span></p>
+   <svg viewBox="0 0 560 130" width="100%" height="130" aria-label="กราฟน้ำหนักเป็นเส้นตรงราบเรียบ"><path d="M30 8V112H548" stroke="#2b2a4c" stroke-width="4" stroke-linecap="round" fill="none"/><path class="dr" pathLength="1000" d="M30 56H548" stroke="#0f9a76" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="30" cy="56" r="10" fill="#ffe66d" stroke="#2b2a4c" stroke-width="4"/><circle cx="546" cy="56" r="10" fill="#ffe66d" stroke="#2b2a4c" stroke-width="4"/></svg>
+   <p style="font-size:20px">เส้นเรียบ = ไม่มีใครแตะของ</p></div>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px">
+  <div class="card s mt" style="--i:5"><span class="ic sm t-lemon">🔐</span><div><b>PIN + สแกนใบหน้า</b><p>ผิด 3 ครั้ง ล็อก 5 นาที</p></div></div>
+  <div class="card s mt" style="--i:6"><span class="ic sm t-peach">🚪</span><div><b>ล็อกอัตโนมัติ</b><p>เปิดค้างเกิน 30 วิ เตือน</p></div></div>
+  <div class="card s mt" style="--i:7"><span class="ic sm t-sky">⚖️</span><div><b>Load cell</b><p>เตือนลืมของ / ของหาย</p></div></div>
+  <div class="card s mt" style="--i:8"><span class="ic sm t-mint">💡</span><div><b>LED + บัซเซอร์</b><p>ซิงก์สถานะกับเว็บ</p></div></div>
+ </div>
+ <p class="b" style="--i:9;margin-top:22px;text-align:center;font-size:21px;font-weight:700;color:var(--ink2)">🔍 มีงานที่ใช้ใบหน้าหรือ load cell กับตู้ล็อกเกอร์อยู่แล้ว (อินโดนีเซีย) แต่ของเรารวมทุกอย่างนี้ไว้ในระบบเดียว</p>
+</section>
+
+<!-- 6 ADMIN -->
+<section class="slide bg6" id="s6">
+ <span class="ch b">บท 5 · แอดมิน และความปลอดภัย</span>
+ <h2 class="ttl b" style="--i:1">แอดมินดู <span class="hl">ทุกตู้</span> จากหน้าเดียว</h2>
+ <p class="sub b" style="--i:2">Admin Panel: ดูแลทุกสถานที่ ทุกช่อง</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div style="display:grid;grid-template-columns:960px 1fr;gap:28px;margin-top:20px">
+  <div class="card b" style="--i:3;padding:22px 26px"><p style="font-size:16px;font-weight:700;color:var(--ink2);margin-bottom:10px">admin.smartlocker / dashboard (ตัวอย่าง)</p>
+   <div class="row" style="gap:14px"><div class="tile" style="background:#e3e6ee"><b>12</b><span>ช่องทั้งหมด</span></div><div class="tile t-mint"><b>7</b><span>ว่าง</span></div><div class="tile t-pink"><b>4</b><span>ใช้งาน</span></div><div class="tile t-lemon"><b>1</b><span>มีปัญหา</span></div></div>
+   <div class="row" style="justify-content:space-between;margin:14px 0;background:#ffe0e4;border:3px solid #ef4444;border-radius:20px;padding:8px 16px;font-size:20px;font-weight:700"><span>🔴 ด่วน · ห้องสมุด ช่อง 03 · ยืนยันตัวตนผิด 3 ครั้ง</span><span class="row" style="gap:8px"><span class="chip" style="font-size:16px;padding:3px 12px">รับทราบ</span><span class="chip t-mint" style="font-size:16px;padding:3px 12px">แก้ไขแล้ว</span></span></div>
+   <table><tr><th>เวลา</th><th>สถานที่ / ช่อง</th><th>ผู้ใช้</th><th>เหตุการณ์</th><th>ผลลัพธ์</th></tr>
+    <tr><td>09:12</td><td>อาคาร A · 01</td><td>user01</td><td>จองช่อง + ฝากของ (1.25 kg)</td><td class="tg">สำเร็จ</td></tr>
+    <tr><td>10:40</td><td>ห้องสมุด · 03</td><td>user07</td><td>กด PIN ผิด</td><td class="tp">ไม่ผ่าน</td></tr>
+    <tr><td>11:05</td><td>อาคาร A · 02</td><td>user03</td><td>ประตูปิดไม่สนิท</td><td class="ty">เตือน</td></tr>
+    <tr><td>12:30</td><td>อาคาร A · 01</td><td>user01</td><td>PIN + สแกนหน้า → รับของ</td><td class="tg">ผ่าน</td></tr></table></div>
+  <div style="display:grid;gap:16px;align-content:start">
+   <div class="card s" style="--i:4"><div class="row" style="gap:14px"><span class="ic t-sky">🗂️</span><div><h3 style="font-size:25px">ดูสถานะทุกช่อง</h3><p style="font-size:19px">แยกสี ดูผู้ใช้ น้ำหนัก ประตู</p></div></div></div>
+   <div class="card s" style="--i:5"><div class="row" style="gap:14px"><span class="ic t-mint">📜</span><div><h3 style="font-size:25px">ประวัติ</h3><p style="font-size:19px">บันทึกทุกเหตุการณ์ ค้นหาได้</p></div></div></div>
+   <div class="card s" style="--i:6"><div class="row" style="gap:14px"><span class="ic t-lemon">🚨</span><div><h3 style="font-size:25px">แจ้งเตือน</h3><p style="font-size:19px">🔴 ด่วน / 🟡 เตือน กดรับทราบได้</p></div></div></div>
+   <div class="card s" style="--i:7"><div class="row" style="gap:14px"><span class="ic t-pink">🆘</span><div><h3 style="font-size:25px">เปิดช่องฉุกเฉิน</h3><p style="font-size:19px">ใช้รหัสแอดมิน + ใส่เหตุผล</p></div></div></div>
+  </div>
+ </div>
+ <div class="row b" style="--i:8;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:center"><span class="chip big t-sky">🛡️ ปลอดภัย / PDPA</span><span class="chip big">#️⃣ เก็บ PIN แบบ hash</span><span class="chip big">🔢 เก็บใบหน้าเป็นตัวเลข ลบเองได้</span><span class="chip big">📝 ขอความยินยอมก่อน</span><span class="chip big">😉 ตรวจกะพริบตา</span></div>
+</section>
+
+<!-- 7 HARDWARE -->
+<section class="slide bg7" id="s7">
+ <span class="ch b">บท 6 · อุปกรณ์</span>
+ <h2 class="ttl b" style="--i:1">อุปกรณ์หาง่าย <span class="hl">งบ 700–1,500 บาท</span></h2>
+ <p class="sub b" style="--i:2">ไม่ต้องซื้อ: กล้อง/จอ (ใช้โน้ตบุ๊ก) · เซิร์ฟเวอร์ · อีเมล (แผนฟรี) · ราคาประมาณ ยังไม่เช็กกับร้าน</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div class="hw2" style="margin-top:22px">
+  <div class="card p part" style="--i:2"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-.2s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M38 24V10M60 24V10M82 24V10M38 96V110M60 96V110M82 96V110M24 40H10M24 60H10M24 80H10M96 40H110M96 60H110M96 80H110" fill="none"/><rect x="24" y="24" width="72" height="72" rx="14" fill="#c3a6ff"/></g><use href="#face" x="32" y="46" width="56" height="34"/></svg><div><h4>ESP32</h4><small>สมองของตู้ เชื่อม Wi-Fi</small><em>150–250 ฿</em></div></div>
+  <div class="card p part" style="--i:3"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-.6s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M40 54V38Q40 14 60 14Q80 14 80 38V54" fill="none" stroke-width="8"/><rect x="26" y="50" width="68" height="58" rx="18" fill="#ffb996"/></g><use href="#face" x="34" y="62" width="52" height="31"/></svg><div><h4>กลอนโซลินอยด์ 12V</h4><small>ล็อกประตู</small><em>120–250 ฿</em></div></div>
+  <div class="card p part" style="--i:4"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-1s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="30" y="20" width="10" height="16" rx="3" fill="#ffe66d"/><rect x="55" y="20" width="10" height="16" rx="3" fill="#ffe66d"/><rect x="80" y="20" width="10" height="16" rx="3" fill="#ffe66d"/><rect x="14" y="34" width="92" height="62" rx="16" fill="#8fd3ff"/></g><use href="#face" x="30" y="48" width="60" height="36"/></svg><div><h4>รีเลย์ 1 ช่อง</h4><small>สวิตช์ไฟให้กลอน</small><em>30–60 ฿</em></div></div>
+  <div class="card p part" style="--i:5"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-1.4s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="44" width="16" height="8" rx="3" fill="#9aa5b5"/><rect x="6" y="68" width="16" height="8" rx="3" fill="#9aa5b5"/><rect x="20" y="26" width="62" height="68" rx="18" fill="#ffe66d"/><path d="M82 60Q106 60 106 82" fill="none"/><rect x="96" y="82" width="20" height="24" rx="6" fill="#8fd3ff"/></g><use href="#face" x="24" y="42" width="54" height="32"/></svg><div><h4>อะแดปเตอร์ 12V 2A + แจ็ก DC</h4><small>จ่ายไฟกลอน</small><em>100–180 ฿</em></div></div>
+  <div class="card p part" style="--i:6"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-1.8s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 60H30M90 60H114" fill="none"/><rect x="28" y="36" width="64" height="48" rx="22" fill="#ff9ecb"/><path d="M76 38V82" stroke-width="9"/></g><use href="#face" x="34" y="44" width="40" height="24"/></svg><div><h4>ไดโอด 1N4007</h4><small>กันไฟย้อนจากกลอน</small><em>5 ฿</em></div></div>
+  <div class="card p part" style="--i:7"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-2.2s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="12" width="56" height="96" rx="10" fill="#c6f0d9"/><circle cx="66" cy="62" r="5" fill="#2b2a4c"/><rect x="84" y="42" width="18" height="38" rx="6" fill="#ff9ecb"/></g><use href="#face" x="26" y="26" width="48" height="29"/></svg><div><h4>Reed switch MC-38</h4><small>ตรวจประตูเปิด/ปิด</small><em>30–60 ฿</em></div></div>
+  <div class="card p part" style="--i:8"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-2.6s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="40" y="14" width="40" height="36" rx="10" fill="#ffe66d"/><rect x="12" y="58" width="96" height="34" rx="14" fill="#ffb996"/><circle cx="30" cy="75" r="6" fill="#fff"/><circle cx="90" cy="75" r="6" fill="#fff"/></g><text x="60" y="40" text-anchor="middle" font-family="Mitr" font-size="17" fill="#2b2a4c">5kg</text><use href="#face" x="44" y="64" width="32" height="19"/></svg><div><h4>Load cell 5 kg + HX711</h4><small>ชั่งน้ำหนักของ</small><em>80–150 ฿</em></div></div>
+  <div class="card p part" style="--i:9"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-3s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M60 8V0M14 28L8 22M106 28L112 22" fill="none" class="bk"/><circle cx="60" cy="52" r="34" fill="#fff0a6"/><rect x="44" y="82" width="32" height="24" rx="8" fill="#c3a6ff"/></g><use href="#face" x="38" y="38" width="44" height="26"/></svg><div><h4>WS2812B / RGB LED</h4><small>ไฟบอกสถานะ</small><em>30–80 ฿</em></div></div>
+  <div class="card p part" style="--i:10"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-3.4s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M98 38Q112 60 98 82M106 26Q128 60 106 94" fill="none" class="bk"/><circle cx="54" cy="60" r="38" fill="#8fd3ff"/><circle cx="54" cy="60" r="30" fill="#8fd3ff" stroke-width="3"/></g><use href="#face" x="32" y="46" width="44" height="26"/></svg><div><h4>บัซเซอร์</h4><small>เสียงเตือน</small><em>10–20 ฿</em></div></div>
+  <div class="card p part" style="--i:11"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-3.8s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="22" width="100" height="76" rx="14" fill="#fff"/><path d="M26 38Q40 6 62 38" fill="none" stroke="#ff9ecb" stroke-width="6"/><path d="M80 84Q96 112 102 72" fill="none" stroke="#7ee8c7" stroke-width="6"/></g><g fill="#2b2a4c"><circle cx="30" cy="40" r="3"/><circle cx="46" cy="40" r="3"/><circle cx="62" cy="40" r="3"/><circle cx="78" cy="40" r="3"/><circle cx="94" cy="40" r="3"/><circle cx="30" cy="82" r="3"/><circle cx="46" cy="82" r="3"/><circle cx="62" cy="82" r="3"/><circle cx="78" cy="82" r="3"/><circle cx="94" cy="82" r="3"/></g><use href="#face" x="42" y="50" width="36" height="22"/></svg><div><h4>เบรดบอร์ด + สายจัมเปอร์</h4><small>ต่อวงจร</small><em>80–150 ฿</em></div></div>
+  <div class="card p part" style="--i:12"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-4.2s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="10" width="88" height="100" rx="18" fill="#c6f0d9"/></g><g stroke="#2b2a4c" stroke-width="3" fill="#fff"><rect x="28" y="24" width="14" height="14" rx="4"/><rect x="47" y="24" width="14" height="14" rx="4"/><rect x="66" y="24" width="14" height="14" rx="4"/><rect x="85" y="24" width="14" height="14" rx="4" fill="#ffb996"/><rect x="28" y="43" width="14" height="14" rx="4"/><rect x="47" y="43" width="14" height="14" rx="4"/><rect x="66" y="43" width="14" height="14" rx="4"/><rect x="85" y="43" width="14" height="14" rx="4" fill="#ffb996"/><rect x="28" y="62" width="14" height="14" rx="4"/><rect x="47" y="62" width="14" height="14" rx="4"/><rect x="66" y="62" width="14" height="14" rx="4"/><rect x="85" y="62" width="14" height="14" rx="4" fill="#ffb996"/><rect x="28" y="81" width="14" height="14" rx="4"/><rect x="47" y="81" width="14" height="14" rx="4"/><rect x="66" y="81" width="14" height="14" rx="4"/><rect x="85" y="81" width="14" height="14" rx="4" fill="#ffb996"/></g></svg><div><h4>แป้นกด 4x4 (เสริม)</h4><small>กด PIN</small><em>30–60 ฿</em></div></div>
+  <div class="card p part" style="--i:13"><svg viewBox="0 0 120 120" class="fl" style="animation-delay:-4.6s"><g stroke="#2b2a4c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="22" y="10" width="76" height="102" rx="20" fill="#ffe66d"/><rect x="32" y="64" width="26" height="38" rx="9" fill="#ffb996"/><rect x="62" y="64" width="26" height="38" rx="9" fill="#7ee8c7"/></g><use href="#face" x="32" y="18" width="56" height="34"/></svg><div><h4>ตัวตู้</h4><small>กล่องที่มี หรือไม้ / อะคริลิก</small><em>0–300 ฿</em></div></div>
+ </div>
+</section>
+
+<section class="slide bg8" id="s8">
+ <span class="ch b">บท 7 · ขอบเขตและแผนต่อ</span>
+ <h2 class="ttl b" style="--i:1">ทำอะไร <span class="hl">ไม่ทำอะไร</span> และไปต่อทางไหน</h2>
+ <p class="sub b" style="--i:2">ต้นแบบ 1–2 ช่อง ที่ออกแบบให้ต่อยอดได้</p>
+ <svg class="mini p" style="--i:3" viewBox="0 0 200 240"><use href="#locky"/></svg>
+ <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:26px;margin-top:20px">
+  <div class="card b" style="--i:3;padding:18px 26px"><h3 class="tg" style="margin-bottom:8px">✅ ในขอบเขต</h3>
+   <div class="stp" style="font-size:22px"><span class="num" style="background:var(--mintd)">1</span>ต้นแบบตู้ 1–2 ช่อง ESP32 คุมกลอน มีชำระเงินแต่ตั้ง 0 บาท</div>
+   <div class="stp" style="font-size:22px"><span class="num" style="background:var(--mintd)">2</span>สมัครอีเมลส่วนตัว ลงทะเบียนใบหน้าบนมือถือ/คอม ดูช่องว่างเรียลไทม์</div>
+   <div class="stp" style="font-size:22px"><span class="num" style="background:var(--mintd)">3</span>รับของยืนยัน 2 ชั้น (PIN + ใบหน้า) ลืม PIN กู้ทางอีเมลหรือสแกนหน้า</div>
+   <div class="stp" style="font-size:22px"><span class="num" style="background:var(--mintd)">4</span>เซนเซอร์ประตู + load cell, LED สี + บัซเซอร์ ซิงก์กับเว็บ</div>
+   <div class="stp" style="font-size:22px"><span class="num" style="background:var(--mintd)">5</span>Admin Panel: สถานะ ประวัติ แจ้งเตือน เปิดฉุกเฉิน</div></div>
+  <div style="display:grid;gap:18px;align-content:start">
+   <div class="card b" style="--i:4;padding:18px 26px"><h3 class="tp" style="margin-bottom:8px">❌ นอกขอบเขต</h3><div class="row" style="gap:10px;flex-wrap:wrap"><span class="chip t-pink">เก็บเงินจริง</span><span class="chip t-pink">OTP ทาง SMS</span><span class="chip t-pink">สแกนม่านตา</span><span class="chip t-pink">ตู้ขนาดจริงหลายช่อง</span></div></div>
+   <div class="card b" style="--i:5;padding:18px 26px"><h3 class="to" style="margin-bottom:6px">💭 ยังคิดอยู่</h3><p style="font-size:21px">รับของควรสแกนหน้า <b>ที่ตู้</b> (ปลอดภัยกว่า แต่ต้องมีกล้อง) หรือ <b>บนมือถือ</b> (ง่าย ต้นทุนต่ำ แต่ต้องกันคนอื่นถือมือถือเราไปเปิด)? <b class="tb">ตอนนี้ใช้สแกนที่ตู้ (เว็บแคมโน้ตบุ๊ก)</b></p></div>
+  </div>
+ </div>
+ <div class="card b" style="--i:6;margin-top:20px;padding:16px 26px"><h3 class="tl" style="margin-bottom:10px">🚀 แผนพัฒนาต่อ</h3>
+  <div class="row" style="gap:10px;justify-content:space-between">
+   <span class="chip t-sky p" style="--i:7">1 แท็บเล็ต/กล้องหน้าตู้</span><span class="tl">➜</span><span class="chip t-mint p" style="--i:8">2 เก็บเงินจริง พร้อมเพย์</span><span class="tl">➜</span><span class="chip t-peach p" style="--i:9">3 แจ้งเตือน LINE</span><span class="tl">➜</span><span class="chip t-lemon p" style="--i:10">4 เพิ่มช่อง/สถานที่</span><span class="tl">➜</span><span class="chip t-pink p" style="--i:11">5 สแกนม่านตา</span></div></div>
+ <p class="b" style="--i:12;margin-top:18px;text-align:center;font-family:var(--head);font-size:34px">“ฝากของสำคัญอย่างมั่นใจ <span class="hl">เปิดได้เฉพาะคุณ</span>” 🔐</p>
+</section>
+
+</div>
+<div class="hud"><button id="prev" aria-label="ก่อนหน้า">‹</button><div class="dots" id="dots"></div><button id="next" aria-label="ถัดไป">›</button></div>
+<script src="app.js"></script>
+</body>
+</html>
